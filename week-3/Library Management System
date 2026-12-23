@@ -1,0 +1,36 @@
+class Library:
+    def __init__(self):
+        self.available_books = []
+        self.issued_books = []
+
+    def add_book(self, title):
+        self.available_books.append(title)
+        print(f"'{title}' added to the library.")
+
+    def remove_book(self, title):
+        if title in self.available_books:
+            self.available_books.remove(title)
+            print(f"'{title}' removed from the library.")
+        elif title in self.issued_books:
+            self.issued_books.remove(title)
+            print(f"'{title}' removed from issued records.")
+        else:
+            print(f"'{title}' not found in the library.")
+
+    def issue_book(self, title):
+        if title in self.available_books:
+            self.available_books.remove(title)
+            self.issued_books.append(title)
+            print(f"'{title}' has been issued.")
+        elif title in self.issued_books:
+            print(f"'{title}' is already issued.")
+        else:
+            print(f"'{title}' is not available in the library.")
+
+    def return_book(self, title):
+        if title in self.issued_books:
+            self.issued_books.remove(title)
+            self.available_books.append(title)
+            print(f"'{title}' has been returned.")
+        else:
+            print(f"'{title}' was not issued from this library.")
