@@ -1,0 +1,55 @@
+import pandas as pd
+
+class EmployeeAnalyzer:
+    def __init__(self, filepath: str):
+        self.filepath = filepath
+        self.df = None
+
+    def load_data(self):
+        """Loads the CSV file into a pandas DataFrame."""
+        try:
+            self.df = pd.read_csv(self.filepath)
+            print(f"Data successfully loaded. Shape: {self.df.shape}")
+        except FileNotFoundError:
+            print(f"Error: File not found at {self.filepath}")
+            raise
+
+    def calculate_metrics(self):
+        """Calculates average salary and employee count per department."""
+        if self.df is None:
+            raise ValueError("Data not loaded. Call load_data() first.")
+
+        avg_salary = self.df['Salary'].mean()
+        dept_counts = self.df['Department'].value_counts()
+
+        print(f"\n--- Overall Metrics ---")
+        print(f"Average Salary: ${avg_salary:,.2f}\n")
+        print("Employee Count by Department:")
+        print(dept_counts)
+        
+        return avg_salary, dept_counts
+
+    def filter_and_export(self, salary_threshold: float, output_filepath: str):
+        """Filters employees above a salary threshold and exports to CSV."""
+        if self.df is None:
+            raise ValueError("Data not loaded.")
+
+        filtered_df = self.df[self.df['Salary'] > salary_threshold]
+        filtered_df.to_csv(output_filepath, index=False)
+        print(f"\nExported {len(filtered_df)} records with salary > ${salary_threshold:,.2f} to '{output_filepath}'.")
+
+if __name__ == "__main__":
+    # 1. Create dummy dataset for demonstration if needed
+    sample_data = {
+        'EmployeeID': [101, 102, 103, 104, 105],
+        'Name': ['Alice', 'Bob', 'Charlie', 'Diana', 'Evan'],
+        'Department': ['Engineering', 'HR', 'Engineering', 'Marketing', 'HR'],
+        'Salary': [85000, 52000, 95000, 62000, 48000]
+    }
+    pd.DataFrame(sample_data).to_csv("employees.csv", index=False)
+
+    # 2. Run analysis pipeline
+    analyzer = EmployeeAnalyzer(filepath="employees.csv")
+    analyzer.load_data()
+    analyzer.calculate_metrics()
+    analyzer.filter_and_export(salary_threshold=60000, output_filepath="high_earners.csv")
