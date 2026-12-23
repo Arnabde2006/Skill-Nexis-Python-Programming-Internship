@@ -1,0 +1,40 @@
+class Calculator:
+    @staticmethod
+    def add(a, b):
+        return a + b
+
+    @staticmethod
+    def subtract(a, b):
+        return a - b
+
+    @staticmethod
+    def multiply(a, b):
+        return a * b
+
+    @staticmethod
+    def divide(a, b):
+        try:
+            return a / b
+        except ZeroDivisionError:
+            return "Error: Division by zero is undefined."
+        except TypeError:
+            return "Error: Invalid input type. Numbers required."
+
+    def calculate(self, operation, a, b):
+        try:
+            num1 = float(a)
+            num2 = float(b)
+        except ValueError:
+            return "Error: Please provide valid numerical inputs."
+
+        ops = {
+            '+': self.add,
+            '-': self.subtract,
+            '*': self.multiply,
+            '/': self.divide
+        }
+        
+        if operation not in ops:
+            return "Error: Unsupported operation."
+        
+        return ops[operation](num1, num2)
